@@ -23,14 +23,11 @@ export default function HospitalRegister() {
         setErrorMsg('');
 
         try {
-            // Mock backend save delay if real API is missing
-            await new Promise(r => setTimeout(r, 1000));
-            // Simulate auto-login on register
-            localStorage.setItem("hospitalToken", "dummy-hospital-token");
-            localStorage.setItem("hospitalName", formData.name);
+            await authAPI.hospitalRegister(formData);
+            await authAPI.hospitalLogin(formData.email, formData.password);
             router.push('/hospital/dashboard');
         } catch (err: any) {
-            setErrorMsg("Registration failed");
+            setErrorMsg(err?.response?.data?.message || err.message || "Registration failed");
             setLoading(false);
         }
     };

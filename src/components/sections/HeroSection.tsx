@@ -5,8 +5,8 @@ import Link from 'next/link';
 
 export default function HeroSection() {
     return (
-        <section className="relative w-full h-screen flex items-center justify-center overflow-hidden">
-            <div className="container mx-auto px-6 relative z-10 flex flex-col items-center text-center mt-20 md:mt-0">
+        <section className="relative w-full min-h-[100dvh] flex items-center justify-center overflow-hidden">
+            <div className="container mx-auto px-4 sm:px-6 relative z-10 flex flex-col items-center text-center mt-20 md:mt-0">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}

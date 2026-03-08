@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import clsx from 'clsx';
 import { usePathname } from 'next/navigation';
+import Chatbot from './Chatbot';
 
 export default function Header() {
     const [scrolled, setScrolled] = useState(false);
@@ -52,6 +53,8 @@ export default function Header() {
                     <Link href="#matching" className="text-white/70 hover:text-secondary transition-colors uppercase text-xs">AI Matching</Link>
                     <Link href="#impact" className="text-white/70 hover:text-white transition-colors uppercase text-xs">Impact</Link>
                     
+                    <Chatbot />
+
                     <div 
                         className="relative"
                         onMouseEnter={() => setLoginDropdownOpen(true)}

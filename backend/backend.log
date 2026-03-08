@@ -1,7 +1,5 @@
-
-> backend@1.0.0 start
-> node server.js
-
-[dotenv@17.3.1] injecting env (3) from .env -- tip: 🤖 agentic secret storage: https://dotenvx.com/as2
-MongoDB Connected: localhost
-Server running on port 5001
+npm error Missing script: "dev"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: /Users/amanrajkeshari/.npm/_logs/2026-03-07T21_13_54_784Z-debug-0.log

@@ -56,12 +56,10 @@ export default function DonorRegister() {
         setErrorMsg('');
 
         try {
-            // Mock registration save
-            await new Promise(r => setTimeout(r, 1500));
-
-            // Set dummy fallback tokens
-            localStorage.setItem("donorName", formData.name);
-            localStorage.setItem("donorToken", "dummy-donor-token");
+            await authAPI.donorRegister({
+                ...formData,
+                age: Number(formData.age)
+            });
 
             setIsSuccess(true);
             setTimeout(() => {
@@ -113,7 +111,7 @@ export default function DonorRegister() {
                     </div>
                 </div>
 
-                <form onSubmit={step < 3 ? handleNext : handleSubmit} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl overflow-hidden relative min-h-[500px]">
+                <form onSubmit={step === 1 ? handleNext : handleSubmit} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl overflow-hidden relative min-h-[500px]">
 
                     {errorMsg && (
                         <div className="mb-6 p-4 rounded-lg bg-red-500/10 border border-red-500 text-red-400 font-medium">

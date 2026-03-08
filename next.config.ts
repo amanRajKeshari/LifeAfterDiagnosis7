@@ -10,7 +10,10 @@ const withPWA = withPWAInit({
 });
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  devIndicators: {
+    appIsrStatus: false,
+    buildActivity: false,
+  } as any,
 };
 
 export default withPWA(nextConfig);

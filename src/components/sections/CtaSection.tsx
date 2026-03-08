@@ -9,7 +9,7 @@ export default function CtaSection() {
     useEffect(() => setMounted(true), []);
 
     return (
-        <section className="relative w-full min-h-[80vh] flex flex-col items-center justify-center overflow-hidden bg-[#FF2E63] text-white">
+        <section className="relative w-full min-h-[100dvh] md:min-h-[80vh] py-20 md:py-0 flex flex-col items-center justify-center overflow-hidden bg-[#FF2E63] text-white">
             {/* Dynamic Background */}
             <div className="absolute inset-0 z-0 overflow-hidden">
                 <motion.div
@@ -32,9 +32,9 @@ export default function CtaSection() {
                 ))}
             </div>
 
-            <div className="container mx-auto px-6 relative z-10 text-center flex flex-col items-center">
+            <div className="container mx-auto px-4 md:px-6 relative z-10 text-center flex flex-col items-center">
                 <motion.h2
-                    className="text-5xl md:text-7xl font-bold mb-8 tracking-tight max-w-4xl leading-tight"
+                    className="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 tracking-tight max-w-4xl leading-tight"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -44,16 +44,16 @@ export default function CtaSection() {
                 </motion.h2>
 
                 <motion.div
-                    className="flex flex-col sm:flex-row gap-6 mt-8"
+                    className="flex flex-col sm:flex-row gap-4 sm:gap-6 mt-8 w-full sm:w-auto px-4 sm:px-0"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 1, delay: 0.3 }}
                 >
-                    <Link href="/donor/register" className="px-10 py-5 text-center rounded-full bg-white text-primary font-bold tracking-wide hover:bg-white/90 transition-colors text-lg shadow-xl interactive">
+                    <Link href="/donor/register" className="w-full sm:w-auto px-8 md:px-10 py-4 md:py-5 text-center rounded-full bg-white text-primary font-bold tracking-wide hover:bg-white/90 transition-colors text-base md:text-lg shadow-xl interactive">
                         Register as Donor
                     </Link>
-                    <Link href="/patient/register" className="px-10 py-5 text-center rounded-full border border-white/30 text-white font-bold tracking-wide hover:bg-white/10 transition-colors text-lg interactive">
+                    <Link href="/patient/register" className="w-full sm:w-auto px-8 md:px-10 py-4 md:py-5 text-center rounded-full border border-white/30 text-white font-bold tracking-wide hover:bg-white/10 transition-colors text-base md:text-lg interactive">
                         Request Support
                     </Link>
                 </motion.div>

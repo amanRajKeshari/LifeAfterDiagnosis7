@@ -10,10 +10,10 @@ export default function RequestSection() {
         setTime(new Date().toLocaleTimeString());
     }, []);
     return (
-        <section className="relative w-full min-h-screen py-32 flex flex-col items-center justify-center border-t border-white/5 bg-gradient-to-b from-transparent to-secondary/5">
-            <div className="container mx-auto px-6 relative z-10 flex flex-col items-center text-center max-w-4xl">
+        <section className="relative w-full min-h-[100dvh] py-20 md:py-32 flex flex-col items-center justify-center border-t border-white/5 bg-gradient-to-b from-transparent to-secondary/5 overflow-hidden">
+            <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center text-center max-w-4xl">
                 <motion.h2
-                    className="text-4xl md:text-5xl font-bold mb-16 leading-tight"
+                    className="text-3xl md:text-4xl lg:text-5xl font-bold mb-10 md:mb-16 leading-tight"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false, margin: "-100px" }}
@@ -66,7 +66,7 @@ export default function RequestSection() {
 
                     {/* Floating Icons */}
                     <motion.div
-                        className="absolute -left-16 top-10 text-white/20"
+                        className="hidden md:block absolute -left-16 top-10 text-white/20"
                         animate={{ y: [0, -20, 0], rotate: [0, 10, 0] }}
                         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                     >
@@ -74,7 +74,7 @@ export default function RequestSection() {
                     </motion.div>
 
                     <motion.div
-                        className="absolute -right-16 bottom-10 text-white/20"
+                        className="hidden md:block absolute -right-16 bottom-10 text-white/20"
                         animate={{ y: [0, 20, 0], rotate: [0, -10, 0] }}
                         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                     >

@@ -195,7 +195,7 @@ export const requestAPI = {
         donationType: DonationType; contactNumber: string;
         hospitalId: string; hospitalName: string;
         city: string; urgency: UrgencyLevel;
-    }): Promise<{ message: string; request: DonationRequest }> => {
+    }): Promise<{ message: string; request: DonationRequest; aiMatches: MatchedDonor[] }> => {
         const res = await api.post("/requests", data);
         return res.data;
     },

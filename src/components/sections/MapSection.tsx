@@ -6,10 +6,10 @@ import dynamic from 'next/dynamic';
 
 export default function MapSection() {
     return (
-        <section id="network" className="relative w-full min-h-[140vh] py-32 flex flex-col items-center justify-center overflow-hidden">
-            <div className="absolute top-20 left-1/2 -translate-x-1/2 text-center z-10 w-full max-w-3xl px-6">
+        <section id="network" className="relative w-full min-h-[100dvh] md:min-h-[140vh] py-20 md:py-32 flex flex-col items-center justify-center overflow-hidden">
+            <div className="absolute top-10 md:top-20 left-1/2 -translate-x-1/2 text-center z-10 w-full max-w-3xl px-4 md:px-6">
                 <motion.h2
-                    className="text-4xl md:text-5xl font-bold mb-6"
+                    className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 leading-tight"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false, margin: "-100px" }}
@@ -29,7 +29,7 @@ export default function MapSection() {
             </div>
 
             {/* Pseudo-3D Map visualization using Framer Motion (Fallback for when actual WebGL isn't needed) */}
-            <div className="relative w-full max-w-5xl aspect-video perspective-[1000px] mt-32">
+            <div className="relative w-full max-w-5xl aspect-[4/3] md:aspect-video perspective-[1000px] mt-40 md:mt-32 px-4 md:px-0">
                 <motion.div
                     className="w-full h-full relative"
                     initial={{ rotateX: 60, rotateZ: -20, scale: 0.8, opacity: 0 }}

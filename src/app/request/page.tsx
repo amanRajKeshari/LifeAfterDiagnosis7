@@ -15,6 +15,7 @@ export default function PatientRequestForm() {
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
     const [errorMsg, setErrorMsg] = useState('');
+    const [matches, setMatches] = useState<any[]>([]);
 
     const [formData, setFormData] = useState({
         patientName: '',
@@ -49,7 +50,8 @@ export default function PatientRequestForm() {
                 city: hospitalObj.city,
             };
 
-            await requestAPI.submit(submitData);
+            const response = await requestAPI.submit(submitData);
+            setMatches(response.aiMatches || []);
             setStatus('success');
             setFormData({
                 patientName: '', disease: '', bloodGroup: '' as BloodGroup,
@@ -110,7 +112,25 @@ export default function PatientRequestForm() {
                 >
                     {status === 'success' && (
                         <div className="mb-6 p-4 rounded-lg bg-green-500/10 border border-green-500 text-green-400 font-medium">
-                            Request submitted successfully! We are routing it to nearby donors.
+                            <p>Request submitted successfully! We are routing it to nearby donors.</p>
+                            {matches && matches.length > 0 && (
+                                <div className="mt-4 pt-4 border-t border-green-500/20">
+                                    <h3 className="text-white mb-3 font-bold">Top AI Matched Donors:</h3>
+                                    <div className="space-y-3">
+                                        {matches.map((m, i) => (
+                                            <div key={i} className="bg-black/40 p-3 rounded-lg border border-white/5 flex justify-between items-center text-sm">
+                                                <div>
+                                                    <div className="text-white font-bold">{m.name} <span className="text-xs text-white/50 font-normal">({m.bloodGroup})</span></div>
+                                                    <div className="text-green-400 mt-0.5">{m.distanceKm} km away</div>
+                                                </div>
+                                                <div className="text-right">
+                                                    <div className="text-[#08D9D6] font-bold text-lg">{m.finalPercent || m.matchPercent || m.mlPercent}% Match</div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     )}
                     {status === 'error' && (

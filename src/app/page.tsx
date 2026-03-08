@@ -11,7 +11,7 @@ import CtaSection from '@/components/sections/CtaSection';
 
 export default function Home() {
   return (
-    <main className="w-full relative">
+    <main className="w-full relative overflow-x-hidden flex flex-col items-center">
       <HeroSection />
       <ProblemSection />
       <RequestSection />
